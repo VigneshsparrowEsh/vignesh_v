@@ -33,62 +33,62 @@ export default function SkillYouPage() {
   const productEcosystem = [
     {
       Icon: Compass,
-      title: "Career Discovery Engine",
+      title: "Career goal",
       features: [
-        "Discover suitable career paths",
-        "Match interests and strengths",
-        "Explore salary trends",
-        "Understand industry demand"
+        "Start from the role a person wants",
+        "Use current experience as the starting point",
+        "Keep the path tied to that career goal",
+        "Save the goal after sign-in"
       ]
     },
     {
       Icon: BarChart2,
-      title: "Skill Gap Analyzer",
+      title: "AI skill assessment",
       features: [
-        "Analyze current skills vs desired career",
-        "Identify missing critical competencies",
-        "Output quantitative gap score",
-        "Prioritize learning paths"
-      ]
-    },
-    {
-      Icon: MessageSquare,
-      title: "AI Career Advisor",
-      features: [
-        "Interactive chatbot advisor",
-        "Recommend relevant certifications",
-        "Suggest smart career transitions",
-        "Provide contextual interview coaching"
+        "Show current skill levels",
+        "Highlight the areas to improve",
+        "Focus on AI skills that fit the target role",
+        "Separate planned skills from completed work"
       ]
     },
     {
       Icon: Layers,
-      title: "Learning Roadmap Builder",
+      title: "Personal roadmap",
       features: [
-        "30-Day actionable sprint plans",
-        "90-Day detailed competency mapping",
-        "6-Month career milestones roadmap",
-        "Resource & project suggestions"
+        "A structured learning path with milestones",
+        "Weekly focuses with clear objectives",
+        "A 90-day programme for deeper work",
+        "Progress that stays visible"
       ]
     },
     {
-      Icon: FileText,
-      title: "Resume & Profile Optimizer",
+      Icon: BookOpen,
+      title: "Practical application",
       features: [
-        "Semantic resume parse and analysis",
-        "ATS compliance scoring",
-        "LinkedIn profile copy optimization",
-        "Portfolio project ideas for matching roles"
+        "Activities that mirror real work",
+        "Projects that show what the person can do",
+        "Human review on programme projects",
+        "A portfolio the person can talk through"
+      ]
+    },
+    {
+      Icon: MessageSquare,
+      title: "AI tutor",
+      features: [
+        "Guidance from the named career goal",
+        "Next recommended activity",
+        "Weekly review agendas in the 90-day programme",
+        "Help applying AI in the person's actual profession"
       ]
     },
     {
       Icon: Award,
-      title: "Job Readiness Score",
+      title: "Evidence of learning",
       features: [
-        "Skill readiness assessment",
-        "Resume and portfolio quality rating",
-        "Interview mock scoring",
-        "Real-time market competitiveness index"
+        "Completed learning kept separate from plans",
+        "Three AI-related projects across the programme",
+        "Evaluation and a manual baseline",
+        "Publishing for members of Career Transformation"
       ]
     }
   ];
@@ -96,49 +96,24 @@ export default function SkillYouPage() {
   const transitionSteps = [
     {
       step: "Step 1",
-      title: "Career Analysis",
-      desc: "User uploads resume and LinkedIn profile. SkillYou generates a detailed Career Health Report showing AI Disruption Risk, strengths, skill gaps, salary benchmarks, and the top 5 custom career pivots.",
-      badge: "Free"
+      title: "Discover yourself",
+      desc: "Share current skills, experience, interests, and the career goal. The path starts from where the person is, not from a generic course list.",
+      badge: "Start"
     },
     {
       step: "Step 2",
-      title: "Transition Selection",
-      desc: "User selects their target role (e.g., 'AI Product Manager'). The platform creates an exact Transition Blueprint analyzing current vs. required skills, time estimates, transition difficulty, and expected salary growth."
+      title: "Find the direction",
+      desc: "Identify the AI skills that matter for the target role, whether that role is technical or not."
     },
     {
       step: "Step 3",
-      title: "Personalized Roadmap",
-      desc: "Generates a structured, week-by-week curriculum. Example: Weeks 1–2 (Business & Market Analysis), Weeks 3–4 (AI Fundamentals like LLMs & Use Cases), Weeks 5–6 (PM concepts like PRDs), Weeks 7–8 (building a portfolio project like an AI Career Advisor), and Weeks 9–12 (interview prep & applications)."
+      title: "Follow the learning path",
+      desc: "Work through a personal roadmap with milestones, weekly focuses, and a next recommended activity."
     },
     {
       step: "Step 4",
-      title: "Human Service Layer",
-      desc: "Integrates specialized mentorship packages enabling direct expert review of blueprints, portfolio review, LinkedIn audits, and mock interview coaching, unlocking immediate revenue generation."
-    },
-    {
-      step: "Step 5",
-      title: "Resume Transformation",
-      desc: "Rewrites the user's legacy resume (e.g., Data Analyst) into a high-impact resume tailored for the target role (e.g., AI Data Analyst) emphasizing target achievements, keywords, and AI projects."
-    },
-    {
-      step: "Step 6",
-      title: "LinkedIn Optimization",
-      desc: "Delivers custom-crafted headlines, 'About' sections, rewritten experience highlights, and featured item lists optimized for recruiter search algorithms."
-    },
-    {
-      step: "Step 7",
-      title: "Portfolio Building",
-      desc: "Guides the user to build path-specific projects. For Data Analysts transitioning to AI Data Analysts: building Customer Churn Predictors, Sales Forecast Dashboards, or AI Insights Tools."
-    },
-    {
-      step: "Step 8",
-      title: "Interview Preparation",
-      desc: "Provides mock interviews with role-specific case studies, behavioral questions, and instant AI-driven analytical feedback."
-    },
-    {
-      step: "Step 9",
-      title: "Job Matching & Tailoring",
-      desc: "Identifies top matching open positions, maps compatibility scores, and guides the application strategy to accelerate hire rates."
+      title: "Apply and show the work",
+      desc: "Complete practical activities and projects, track progress, and keep evidence of what was actually finished."
     }
   ];
 
@@ -196,10 +171,10 @@ export default function SkillYouPage() {
                 SkillYou
               </h1>
               <p className="font-display text-2xl font-light text-zinc-400 italic">
-                AI-Powered Career Growth Platform
+                AI skill development for career growth
               </p>
               <p className="text-base md:text-lg leading-relaxed text-zinc-400 max-w-3xl">
-                Helping students and professionals discover high-yield career paths, identify critical skill gaps, build personalized learning roadmaps, and become job-ready in the AI-disrupted economy.
+                Tell the career goal, see the AI skills that matter for that role, follow a personal 90-day plan, and build projects that show the work. The live product is a learning path, not a promise of a job or a promotion.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
@@ -219,7 +194,7 @@ export default function SkillYouPage() {
               <div className="flex flex-col gap-4 text-sm">
                 <div className="flex justify-between">
                   <span className="text-zinc-500">Status</span>
-                  <span className="text-white font-medium">Concept → MVP Dev</span>
+                  <span className="text-white font-medium">Live</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-zinc-500">Business Strategy</span>
@@ -228,7 +203,7 @@ export default function SkillYouPage() {
                 <div className="flex flex-col gap-1.5 pt-2">
                   <span className="text-zinc-500 block">Core Vision</span>
                   <p className="text-xs text-[#a78bfa] leading-relaxed italic">
-                    "Democratize career guidance and make high-quality, personalized career coaching accessible to everyone, regardless of background."
+                    "Help people learn the AI skills that fit their career, then show that learning through real work."
                   </p>
                 </div>
               </div>
@@ -245,16 +220,16 @@ export default function SkillYouPage() {
               <p className="text-xs uppercase tracking-widest font-medium mb-3" style={{ color: AMBER }}>— Part One</p>
               <h2 className="font-display font-medium text-4xl text-white mb-6">Why SkillYou Exists</h2>
               <p className="text-zinc-400 leading-relaxed">
-                Most students and professionals lack structured direction when attempting to align their capabilities with an evolving, AI-driven job market. 
+                Learning AI is easy to start and hard to aim. People can find thousands of tools and courses, and still not know which skills belong in their own job.
               </p>
             </div>
 
             <div className="flex flex-col gap-8">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                  { title: "Career Confusion", desc: "Professionals are unsure which career path matches their core strengths, resulting in choice paralysis amidst conflicting advice." },
-                  { title: "Skill Gap Uncertainty", desc: "Users don't know which competencies employers actually prioritize or how to translate job descriptions into learning goals." },
-                  { title: "Fragmented Journeys", desc: "Courses, certifications, and career advisory services are scattered across mismatched and expensive platforms." }
+                  { title: "Too much information", desc: "Thousands of AI tools and courses make it difficult to know where to start." },
+                  { title: "No clear direction", desc: "Generic courses do not consider a person's career goal or professional background." },
+                  { title: "Learning without application", desc: "Watching tutorials does not automatically become a skill someone can use at work." }
                 ].map((prob, i) => (
                   <div key={i} className="p-6 border flex flex-col gap-3" style={{ borderColor: BORDER, background: SURFACE }}>
                     <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-black" style={{ background: AMBER }}>
@@ -280,10 +255,10 @@ export default function SkillYouPage() {
                     </thead>
                     <tbody className="divide-y" style={{ borderColor: BORDER }}>
                       {[
-                        { challenge: "Generic recommendations", competitor: "Traditional Job Boards", limit: "Keyword match only; misses potential transitions" },
-                        { challenge: "No personalized guidance", competitor: "Learning Portals", limit: "Leaves users to design their own curriculums" },
-                        { challenge: "No skill-gap analysis", competitor: "Course Marketplaces", limit: "Pushes courses instead of analyzing user readiness" },
-                        { challenge: "Expensive career coaching", competitor: "Executive Consultants", limit: "Out of reach for students and mid-level searchers" }
+                        { challenge: "One path for everyone", competitor: "Traditional courses", limit: "The same lessons, regardless of role or starting point" },
+                        { challenge: "Random tutorials", competitor: "Open video libraries", limit: "No sequence, and no link back to the person's job" },
+                        { challenge: "Passive watching", competitor: "Course platforms", limit: "Progress is measured by videos finished, not work done" },
+                        { challenge: "Unstructured progress", competitor: "Self-study", limit: "Hard to see what is learned and what is only planned" }
                       ].map((row, idx) => (
                         <tr key={idx} className="hover:bg-white/[0.01] transition-colors">
                           <td className="p-4 font-medium text-white">{row.challenge}</td>
@@ -307,11 +282,11 @@ export default function SkillYouPage() {
             <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Part Two</span>
             <h2 className="font-display font-medium text-4xl md:text-5xl text-white">Introducing SkillYou</h2>
             <p className="text-lg text-zinc-400 leading-relaxed font-light">
-              SkillYou combines advanced AI orchestration, contextual career intelligence, and targeted learning blueprints into a unified growth platform.
+              SkillYou is a personal AI skill system. It starts from a career goal, shows the skills that matter for that role, and turns the next 90 days into practice and projects.
             </p>
             <div className="w-16 h-px my-2" style={{ background: PURPLE }} />
             <blockquote className="font-display text-2xl md:text-3xl italic font-light text-white leading-relaxed max-w-2xl">
-              "Know where you are, understand where you want to go, and get an AI-generated roadmap to reach there."
+              "Build your future with AI. Learn the skills that fit the role, then show the work."
             </blockquote>
           </div>
         </div>
@@ -322,8 +297,8 @@ export default function SkillYouPage() {
         <div className="container px-6 md:px-12 mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 mb-16 text-center md:text-left">
             <p className="text-xs uppercase tracking-widest font-medium" style={{ color: PURPLE }}>— Part Three</p>
-            <h2 className="font-display font-medium text-4xl text-white">Product Ecosystem Modules</h2>
-            <p className="text-sm text-zinc-500 max-w-md">Deconstructing the core features powered by the SkillYou AI engine.</p>
+            <h2 className="font-display font-medium text-4xl text-white">What the product includes</h2>
+            <p className="text-sm text-zinc-500 max-w-md">The live product is built around a career goal, a skill path, and evidence of practice.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -357,15 +332,15 @@ export default function SkillYouPage() {
             {/* Left intro to program */}
             <div className="space-y-6">
               <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Core Program</span>
-              <h2 className="font-display font-medium text-4xl text-white">Skillyou Career Transition Program</h2>
+              <h2 className="font-display font-medium text-4xl text-white">From AI beginner to career-ready practice</h2>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Rather than selling general information, SkillYou delivers a high-yield transformation path. It answers the fundamental promise:
+                The journey is four steps. The 90-day programme then adds weekly learning, projects, and review.
               </p>
               <div className="p-5 border-l-2 text-white italic text-sm font-medium" style={{ borderColor: PURPLE, background: "rgba(139,92,246,0.05)" }}>
-                "Get from your current role to your target role in 90 days."
+                "Make the next 90 days count: guided learning, three projects, and work you can explain."
               </div>
               <p className="text-xs text-zinc-500 leading-relaxed">
-                We target transitions such as QA / Operations Executive to AI Data Analyst or AI Product Manager.
+                Nontechnical roles can practise research, prompting, and workflow automation. Technical roles can build AI applications. Neither path is a job guarantee.
               </p>
             </div>
 
@@ -399,28 +374,28 @@ export default function SkillYouPage() {
         <div className="container px-6 md:px-12 mx-auto max-w-7xl">
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="text-xs uppercase tracking-widest font-bold" style={{ color: AMBER }}>— Monetization</span>
-            <h2 className="font-display font-medium text-4xl text-white mt-3">Transition Program Packages</h2>
-            <p className="text-sm text-zinc-500 mt-2">Paid tiers leveraging high-value human validation overlaying the AI insights.</p>
+            <h2 className="font-display font-medium text-4xl text-white mt-3">What someone can try</h2>
+            <p className="text-sm text-zinc-500 mt-2">The live site separates a free start from the deeper Career Transformation programme.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
               {
-                title: "Career Blueprint",
-                price: "₹999",
-                bullets: ["Career Pivot Analysis", "Target Role Transition Plan", "Full PDF Insights Report", "AI-Generated Learning Roadmap"],
+                title: "Free start",
+                price: "Free",
+                bullets: ["Create an account", "Share a resume and choose a target role", "Get a short AI growth snapshot", "Starter credits for eligible job tools"],
                 highlight: false
               },
               {
-                title: "Career Accelerator",
-                price: "₹2,999",
-                bullets: ["Everything in Blueprint", "Human Resume Review", "LinkedIn Profile Audit", "1-on-1 Job Search Strategy Session"],
+                title: "Career Transformation",
+                price: "90 days",
+                bullets: ["Detailed AI career insights", "Nine weekly learning focuses", "Three AI-related projects with review", "Weekly review agendas and portfolio publishing"],
                 highlight: true
               },
               {
-                title: "Career Transformation",
-                price: "₹7,999",
-                bullets: ["Everything in Accelerator", "Weekly Mentorship Calls", "Mock Interview Sessions", "Portfolio Project Code Reviews", "Direct Job Search Guidance"],
+                title: "Clear limit",
+                price: "No guarantee",
+                bullets: ["The programme helps people learn and show practical skills", "Career paths are possibilities to explore", "Jobs and promotions depend on experience, practice, and opportunity"],
                 highlight: false
               }
             ].map((pkg, i) => (
@@ -438,7 +413,7 @@ export default function SkillYouPage() {
                   <h3 className="font-display font-medium text-2xl text-white">{pkg.title}</h3>
                   <div className="flex items-baseline gap-1">
                     <span className="font-display text-4xl font-semibold text-white">{pkg.price}</span>
-                    <span className="text-xs text-zinc-500">/ One-time</span>
+                    <span className="text-xs text-zinc-500">{pkg.price === "Free" ? "" : pkg.price === "90 days" ? "programme" : ""}</span>
                   </div>
                   <ul className="flex flex-col gap-3 pt-4 border-t" style={{ borderColor: BORDER }}>
                     {pkg.bullets.map((b, idx) => (
@@ -449,14 +424,16 @@ export default function SkillYouPage() {
                     ))}
                   </ul>
                 </div>
-                <Button className="w-full mt-8 rounded-none text-xs uppercase tracking-widest font-bold"
-                  style={{
-                    background: pkg.highlight ? PURPLE : "transparent",
-                    border: pkg.highlight ? "none" : `1px solid ${BORDER}`,
-                    color: "white"
-                  }}>
-                  Select Package
-                </Button>
+                <a href="https://skillyou.in/" target="_blank" rel="noreferrer" className="mt-8">
+                  <Button className="w-full rounded-none text-xs uppercase tracking-widest font-bold"
+                    style={{
+                      background: pkg.highlight ? PURPLE : "transparent",
+                      border: pkg.highlight ? "none" : `1px solid ${BORDER}`,
+                      color: "white"
+                    }}>
+                    See on SkillYou
+                  </Button>
+                </a>
               </div>
             ))}
           </div>
@@ -472,13 +449,13 @@ export default function SkillYouPage() {
               <h2 className="font-display font-medium text-4xl text-white">Personal Motivation</h2>
               <div className="space-y-4 text-zinc-400 text-sm leading-relaxed">
                 <p>
-                  While exploring AI, career development, and education technology, I noticed that students and professionals often struggle to make informed career decisions. 
+                  While exploring AI, career development, and education technology, I noticed that people often collect courses without a clear reason for the next skill.
                 </p>
                 <p>
-                  Many people spend years learning skills without knowing whether those skills align with market demand. I wanted to create a platform that acts like a personal AI career mentor—guiding users from career discovery to skill development and job readiness.
+                  SkillYou is built as a growth copilot: name the role, learn the AI skills that fit it, practise them, and keep evidence of the work.
                 </p>
                 <p className="font-medium text-white italic">
-                  "SkillYou was born from the belief that everyone deserves personalized career guidance, regardless of their background or financial situation."
+                  "Your future career will work with AI. The useful question is which skills belong in your own work."
                 </p>
               </div>
             </div>
@@ -487,10 +464,10 @@ export default function SkillYouPage() {
               <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-4">Founder Execution MVP Focus</h4>
               <div className="space-y-4 text-xs text-zinc-500 leading-relaxed">
                 <p>
-                  "You do not need mentors, courses, or a massive platform initially. We build only: Resume Upload, Career Analysis, Pivot Engine, Blueprint Generator, and a Payment Gateway."
+                  The live product starts with a career goal, a skill view, and a next activity. The deeper programme adds weekly learning, projects, and review.
                 </p>
                 <p>
-                  This self-contained MVP allows SkillYou to validate actual user demand and generate cash flow before investing in build-out latency.
+                  Planned skills stay separate from completed work, so progress is based on what was actually done.
                 </p>
               </div>
             </div>
@@ -506,16 +483,14 @@ export default function SkillYouPage() {
             <div className="space-y-8">
               <div className="space-y-3">
                 <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Strategy</span>
-                <h2 className="font-display font-medium text-4xl text-white">Revenue Channels</h2>
+                <h2 className="font-display font-medium text-4xl text-white">How access works</h2>
               </div>
 
               <div className="flex flex-col gap-6">
                 {[
-                  { title: "Freemium Subscription (SaaS)", desc: "Free basic assessment. Monthly SaaS fee of ₹499/mo to unlock unlimited AI coaching and active roadmap builds." },
-                  { title: "Paid Resume & LinkedIn Services", desc: "One-time package offerings (₹999–₹2,999) targeting immediate ATS and visual recruiter optimizations." },
-                  { title: "Affiliate & Placement Partnerships", desc: "Referral and affiliate commissions generated from suggested courses, bootcamps, and certification portals." },
-                  { title: "B2B Licensing", desc: "Enterprise licensing plans designed for university career departments, training institutes, and placement cells." },
-                  { title: "Enterprise Upskilling", desc: "Corporate dashboard portals to manage employee transition routing and internal talent mobility analytics." }
+                  { title: "Free start", desc: "Create an account, share a resume, choose a target role, and get a short AI growth snapshot plus starter credits." },
+                  { title: "Career Transformation", desc: "Detailed insights, the 90-day programme, and member publishing sit behind this programme." },
+                  { title: "Role-based practice", desc: "The path changes with the target role, from data and business analysis to marketing, operations, software, and business ownership." }
                 ].map((item, idx) => (
                   <div key={idx} className="flex gap-4">
                     <span className="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold text-black" style={{ background: PURPLE }}>
@@ -539,10 +514,10 @@ export default function SkillYouPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { title: "Students (16-25)", desc: "Need low-cost career discovery engines, active roadmaps, and starter skill recommendations." },
-                  { title: "Job Seekers", desc: "Need high-impact resume building, mock interviews, and transition blueprints." },
-                  { title: "Working Professionals", desc: "Need upskilling roadmaps to earn promotions and pivot into technical AI specialties." },
-                  { title: "Educational Institutions", desc: "Need unified student career dashboards and quantitative skill gap assessment suites." }
+                  { title: "Career switchers", desc: "Need a path from current experience to a role that uses AI, without starting from a random course list." },
+                  { title: "Working professionals", desc: "Need AI skills that fit the job they already do, such as analysis, documentation, or operations." },
+                  { title: "Technical learners", desc: "Need a structured way to build and debug with AI, then show that work in projects." },
+                  { title: "Business owners", desc: "Need practical AI use for time, decisions, and everyday work, not a catalogue of tools." }
                 ].map((cust, idx) => (
                   <div key={idx} className="p-6 border flex flex-col gap-3" style={{ borderColor: BORDER, background: SURFACE }}>
                     <h4 className="font-medium text-white text-sm">{cust.title}</h4>
@@ -563,7 +538,7 @@ export default function SkillYouPage() {
               <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Competitive Intel</span>
               <h2 className="font-display font-medium text-4xl text-white mt-3">Competitive Positioning</h2>
               <p className="text-zinc-400 text-sm leading-relaxed mt-4">
-                SkillYou bridges the gap between pure content marketplaces and high-cost manual coaching, automating individual analytics.
+                SkillYou is built around a career goal and applied practice, rather than a catalogue of courses.
               </p>
             </div>
 
@@ -572,18 +547,18 @@ export default function SkillYouPage() {
                 <thead>
                   <tr className="border-b" style={{ borderColor: BORDER, background: "rgba(255,255,255,0.02)" }}>
                     <th className="p-4 font-semibold text-white">Platform</th>
-                    <th className="p-4 font-semibold text-white">Career Guidance</th>
-                    <th className="p-4 font-semibold text-white">AI Advisor</th>
-                    <th className="p-4 font-semibold text-white">Skill Gap Analysis</th>
-                    <th className="p-4 font-semibold text-white">Roadmap</th>
+                    <th className="p-4 font-semibold text-white">Career goal</th>
+                    <th className="p-4 font-semibold text-white">AI skill path</th>
+                    <th className="p-4 font-semibold text-white">Practice</th>
+                    <th className="p-4 font-semibold text-white">Progress evidence</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: BORDER }}>
                   {[
-                    { name: "Coursera", guidance: "Limited", ai: "No", gap: "No", roadmap: "No" },
-                    { name: "LinkedIn Learning", guidance: "Partial", ai: "No", gap: "Partial", roadmap: "No" },
-                    { name: "CareerFoundry", guidance: "Partial", ai: "No", gap: "No", roadmap: "Partial" },
-                    { name: "SkillYou", guidance: "Yes (AI)", ai: "Yes", gap: "Yes", roadmap: "Yes", highlight: true }
+                    { name: "Course catalogue", guidance: "Limited", ai: "No", gap: "No", roadmap: "No" },
+                    { name: "Video library", guidance: "No", ai: "No", gap: "No", roadmap: "No" },
+                    { name: "Generic AI course", guidance: "Partial", ai: "Partial", gap: "No", roadmap: "No" },
+                    { name: "SkillYou", guidance: "Yes", ai: "Yes", gap: "Yes", roadmap: "Yes", highlight: true }
                   ].map((row, idx) => (
                     <tr key={idx} className="hover:bg-white/[0.01] transition-colors"
                       style={{ background: row.highlight ? "rgba(139,92,246,0.05)" : "transparent" }}>
@@ -610,13 +585,13 @@ export default function SkillYouPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Go-To-Market */}
             <div className="space-y-6">
-              <span className="text-xs uppercase tracking-widest font-bold" style={{ color: AMBER }}>— Market Strategy</span>
-              <h2 className="font-display font-medium text-4xl text-white">Go-To-Market Plan</h2>
+              <span className="text-xs uppercase tracking-widest font-bold" style={{ color: AMBER }}>— How it is used</span>
+              <h2 className="font-display font-medium text-4xl text-white">The learning loop</h2>
               <div className="flex flex-col gap-6">
                 {[
-                  { phase: "Phase 1: Student Focus", desc: "Establish beachhead with college students and fresh graduates via LinkedIn campaigns, online tech groups, and student campus ambassadors." },
-                  { phase: "Phase 2: Professionals", desc: "Scale to mid-level working professionals seeking transition paths. Leverage SEO, LinkedIn career webinars, and value-add resume reviews." },
-                  { phase: "Phase 3: Institutional B2B", desc: "Secure direct university integrations, student placement workshops, and enterprise talent transition licensing contracts." }
+                  { phase: "Start with the role", desc: "A person names the role they want, or the job they already do, and sees the AI skills that fit it." },
+                  { phase: "Practise in context", desc: "The path uses activities and projects that look like the person's actual work." },
+                  { phase: "Show the evidence", desc: "Completed learning and projects stay separate from plans, so the person can explain what they can do." }
                 ].map((gtm, i) => (
                   <div key={i} className="border-l-2 pl-4 py-2" style={{ borderColor: AMBER }}>
                     <h4 className="font-medium text-white text-base mb-1">{gtm.phase}</h4>
@@ -628,14 +603,14 @@ export default function SkillYouPage() {
 
             {/* Product Roadmap */}
             <div className="space-y-6">
-              <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Tech Milestones</span>
-              <h2 className="font-display font-medium text-4xl text-white">Product Roadmap</h2>
+              <span className="text-xs uppercase tracking-widest font-bold" style={{ color: PURPLE }}>— Programme</span>
+              <h2 className="font-display font-medium text-4xl text-white">90-day programme</h2>
               <div className="flex flex-col gap-6">
                 {[
-                  { ver: "MVP Release", desc: "Deploy initial career assessment modules, core LLM-guided advisor, and basic static roadmap generation pipelines." },
-                  { ver: "Version 2.0", desc: "Integrate specialized resume parsing engine and structured client-side skill-gap analyzers." },
-                  { ver: "Version 3.0", desc: "Launch dynamic job-post matching networks and real-time interactive AI interview coaching modules." },
-                  { ver: "Version 4.0", desc: "Build out multi-tenant institutional dashboards and B2B corporate talent mobility hubs." }
+                  { ver: "Each month", desc: "Three skill-learning weeks, one project week, and four weekly review agendas." },
+                  { ver: "Across 90 days", desc: "Nine learning focuses and three distinct AI-related projects." },
+                  { ver: "Each project", desc: "AI in the core workflow, human review, a manual baseline, an evaluation method, and safe data handling." },
+                  { ver: "At the end", desc: "A portfolio the person can talk through. This is evidence of practice, not a guaranteed job outcome." }
                 ].map((rdm, i) => (
                   <div key={i} className="border-l-2 pl-4 py-2" style={{ borderColor: PURPLE }}>
                     <h4 className="font-medium text-white text-base mb-1">{rdm.ver}</h4>
@@ -659,10 +634,10 @@ export default function SkillYouPage() {
             
             <div className="space-y-6 text-zinc-400 text-sm leading-relaxed">
               <p>
-                Building SkillYou validated a core product belief: <strong>users pay for transformation, not information</strong>. Packaging career guidance as a structured 90-day transition blueprint created immediate, high-converting value compared to simply offering access to catalog courses.
+                The useful product is a path, not another catalogue. People need to know what to learn for their role, then practise it on work that looks like the job.
               </p>
               <p>
-                From an operational standpoint, deploying the platform as a lean MVP (leveraging Supabase infrastructure and AI pipelines) proved that validation can happen in real-time, driving early revenue before scaling massive platform infrastructure.
+                SkillYou keeps planned skills separate from completed work, and it does not promise a job or a promotion. The outcome depends on practice and opportunity.
               </p>
             </div>
 

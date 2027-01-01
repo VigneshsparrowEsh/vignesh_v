@@ -11,7 +11,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroCanvas from "@/components/HeroCanvas";
 import CustomCursor from "@/components/CustomCursor";
-import { useLocation } from "wouter";
+import ProjectWork from "@/components/ProjectWork";
 
 const AMBER   = "#F5A623";
 const BG      = "#0A0A0A";
@@ -119,23 +119,13 @@ function ContactForm() {
 export default function Home() {
   const [scrolled,       setScrolled]       = useState(false);
   const [activeSection,  setActiveSection]  = useState("home");
-  const [, setLocation] = useLocation();
-
-  const handleCardClick = (path: string, e: React.MouseEvent) => {
-    if (
-      (e.target as HTMLElement).closest("a") || 
-      (e.target as HTMLElement).closest("button")
-    ) {
-      return;
-    }
-    setLocation(path);
-  };
 
   /* Hash scroll on load */
   useEffect(() => {
     const hash = window.location.hash;
     if (hash) {
-      const id = hash.replace("#", "");
+      const rawId = hash.replace("#", "");
+      const id = rawId === "projects" ? "portfolio" : rawId;
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -210,10 +200,10 @@ export default function Home() {
       opacity: 0, x: 50, duration: 0.7, stagger: 0.1, ease: "power2.out",
     });
 
-    /* Case cards scale up */
-    gsap.from(".gsap-case-card", {
-      scrollTrigger: { trigger: ".gsap-cases-grid", start: "top 75%" },
-      opacity: 0, scale: 0.92, y: 40, duration: 0.8, stagger: 0.12, ease: "back.out(1.4)",
+    /* Project cards rise in */
+    gsap.from(".gsap-project-card", {
+      scrollTrigger: { trigger: ".gsap-projects-grid", start: "top 80%" },
+      opacity: 0, y: 36, duration: 0.7, stagger: 0.08, ease: "power2.out",
     });
 
     /* AI skill pills wave */
@@ -308,67 +298,67 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
             {/* Left */}
-            <div className="lg:col-span-6 flex flex-col gap-8 order-2 lg:order-1">
-              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-                className="flex items-center gap-3">
+            <div className="lg:col-span-7 flex flex-col gap-6 order-1">
+              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
+                className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping-slow" style={{ background: AMBER }} />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: AMBER }} />
                 </span>
-                <span className="text-xs uppercase tracking-widest font-medium" style={{ color: AMBER }}>Available for projects</span>
+                <span className="text-xs uppercase tracking-widest font-medium" style={{ color: AMBER }}>Open to roles and projects</span>
+                <span className="text-xs uppercase tracking-widest" style={{ color: "#8A8A8A" }}>Bengaluru · Remote friendly</span>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.35 }}>
-                <p className="font-display text-xl font-light mb-3" style={{ color: MUTED }}>👋 Hello! I'm</p>
-                <h1 className="font-display font-semibold leading-[1.06] text-white"
-                  style={{ fontSize: "clamp(2.8rem, 6vw, 5.8rem)", letterSpacing: "-0.03em" }}>
+              <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
+                <h1 className="font-display font-semibold leading-[1.02] text-white"
+                  style={{ fontSize: "clamp(2.8rem, 6vw, 5.4rem)", letterSpacing: "-0.03em" }}>
                   Vignesh V.
                 </h1>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.5 }}>
-                <span className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full border"
-                  style={{ borderColor: `${AMBER}40`, background: `${AMBER}10`, color: AMBER }}>
-                  <span className="w-2 h-2 rounded-full" style={{ background: AMBER }} /> AI Business Analyst
-                </span>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.65 }}>
-                <p className="text-base leading-relaxed max-w-lg" style={{ color: MUTED }}>
-                  An AI-era Business Analyst, data storyteller, and founder. I turn complex business
-                  problems into clear decisions using data, dashboards, and AI strategy. Also building{" "}
-                  <a href="https://skillyou.in" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#F5A623] transition-colors" style={{ color: "#AAA" }}>
-                    SkillYou
-                  </a>
-                  , an AI-powered career platform.
+                <p className="font-display text-2xl md:text-3xl font-light mt-4 max-w-xl leading-snug" style={{ color: "#F3F3F3" }}>
+                  I help teams turn operational problems into decisions they can act on.
                 </p>
               </motion.div>
 
-              <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.8 }}
-                className="flex flex-col gap-3 text-sm" style={{ color: "#AAA" }}>
-                {[
-                  "Translate business problems into data-driven solutions",
-                  "Build AI strategies executives can act on today",
-                  "Stakeholder alignment, BRDs, and sprint-ready specs",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold text-black" style={{ background: AMBER }}>✓</span>
-                    {item}
-                  </li>
-                ))}
-              </motion.ul>
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}
+                className="text-base md:text-lg leading-relaxed max-w-xl" style={{ color: "#C8C8C8" }}>
+                I am a business analyst. I use SQL, Python, and Power BI to explain what the numbers mean,
+                write the requirements that keep stakeholders aligned, and build AI products such as{" "}
+                <a href="https://skillyou.in" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#F5A623] transition-colors" style={{ color: "#F5A623" }}>
+                  SkillYou
+                </a>.
+              </motion.p>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.1 }}
-                className="flex flex-wrap gap-4 pt-2">
-                <Button onClick={() => scrollTo("contact")}
-                  className="text-black text-sm px-8 py-6 rounded-full font-semibold group transition-all hover:-translate-y-1 hover:shadow-xl"
+              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.55 }}
+                className="grid grid-cols-1 sm:grid-cols-3 gap-px max-w-2xl" style={{ background: BORDER }}>
+                {[
+                  { label: "Now", text: "Supply chain analyst at Myntra’s control tower" },
+                  { label: "Help with", text: "Dashboards, analysis, and sprint-ready specs" },
+                  { label: "Also building", text: "SkillYou, an AI skill-learning product" },
+                ].map((item) => (
+                  <div key={item.label} className="p-4" style={{ background: BG }}>
+                    <p className="text-[11px] uppercase tracking-widest mb-2" style={{ color: AMBER }}>{item.label}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: "#E4E4E4" }}>{item.text}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }}
+                className="flex flex-wrap gap-3 pt-1">
+                <Button onClick={() => scrollTo("portfolio")}
+                  className="text-black text-sm px-7 py-6 rounded-full font-semibold group transition-all hover:-translate-y-1 hover:shadow-xl"
                   style={{ background: AMBER }}>
-                  Let's Talk
+                  See my work
                   <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button onClick={() => scrollTo("contact")}
+                  variant="outline"
+                  className="text-sm px-7 py-6 rounded-full font-medium transition-all hover:-translate-y-1"
+                  style={{ borderColor: "rgba(255,255,255,0.18)", color: "#E4E4E4", background: "transparent" }}>
+                  Talk to me
                 </Button>
                 <a href="/vignesh_v_resume.pdf" download="Vignesh_V_Resume.pdf">
                   <Button variant="outline"
-                    className="text-sm px-8 py-6 rounded-full font-medium transition-all hover:-translate-y-1"
+                    className="text-sm px-7 py-6 rounded-full font-medium transition-all hover:-translate-y-1"
                     style={{ borderColor: "rgba(255,255,255,0.18)", color: "#C4C4C4", background: "transparent" }}>
                     <ArrowDown className="mr-2 h-4 w-4" />
                     Download CV
@@ -378,35 +368,18 @@ export default function Home() {
             </div>
 
             {/* Right — Portrait */}
-            <div className="lg:col-span-6 order-1 lg:order-2 relative">
-              {/* Floating badges */}
-              <div className="absolute top-8 -left-2 z-10 animate-float1 hidden lg:block">
-                <span className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-full shadow-2xl"
-                  style={{ background: SURFACE, border: `1px solid ${BORDER}`, color: "#DDD" }}>
-                  📊 Power BI Expert
-                </span>
-              </div>
-              <div className="absolute bottom-20 -right-2 z-10 animate-float2 hidden lg:block">
-                <span className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-full shadow-2xl"
-                  style={{ background: SURFACE, border: `1px solid ${BORDER}`, color: "#DDD" }}>
-                  🤖 AI Strategy
-                </span>
-              </div>
-              <div className="absolute top-1/2 -translate-y-1/2 z-10 animate-floatBubble hidden lg:block" style={{ right: "-1rem" }}>
-                <span className="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-full shadow-2xl"
-                  style={{ background: `${AMBER}20`, border: `1px solid ${AMBER}50`, color: AMBER }}>
-                  Hello 👋
-                </span>
-              </div>
-              {/* Photo */}
+            <div className="lg:col-span-5 order-2 relative">
               <div className="relative w-full max-w-sm mx-auto group">
                 <div className="absolute inset-0 translate-x-4 translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"
                   style={{ background: `${AMBER}18` }} />
                 <div className="absolute inset-0 border z-10 pointer-events-none" style={{ borderColor: "rgba(255,255,255,0.1)" }} />
                 <div className="aspect-[4/5] overflow-hidden relative z-0">
-                  <img src="/vignesh.png" alt="Vignesh V"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                    style={{ filter: "none" }} />
+                  <img src="/vignesh.png" alt="Vignesh V, business analyst based in Bengaluru"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <div className="absolute left-4 right-4 bottom-4 z-20 p-4" style={{ background: "rgba(10,10,10,0.82)", border: `1px solid ${BORDER}` }}>
+                  <p className="text-sm text-white font-medium">Business analyst · Founder</p>
+                  <p className="text-xs mt-1" style={{ color: "#B5B5B5" }}>Myntra, Bengaluru · SkillYou</p>
                 </div>
               </div>
             </div>
@@ -705,200 +678,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Projects ── */}
-      <section id="projects" className="py-24">
-        <div className="container px-6 md:px-12 mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16 reveal-hidden">
-            <div>
-              <p className="text-xs uppercase tracking-widest font-medium mb-4" style={{ color: AMBER }}>— Work</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-white gsap-heading">Professional Skills<br />Demonstrated</h2>
-            </div>
-            <p className="text-sm leading-relaxed max-w-xs text-right" style={{ color: MUTED }}>Live products, ML models, and analytics projects that show real depth.</p>
-          </div>
-
-          {/* ── Bento Grid ── */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[300px]">
-
-            {/* ── SkillYou — left top, tall 2 rows ── */}
-            <div className="bento-card reveal-hidden md:row-span-2 flex flex-col p-7 cursor-pointer"
-              style={{ background: "#0E0A1E", border: "1px solid rgba(139,92,246,0.18)" }}
-              onClick={(e) => handleCardClick("/skillyou", e)}>
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(139,92,246,0.18)", color: "#a78bfa" }}>AI Career Platform</span>
-                <a href="https://skillyou.in" target="_blank" rel="noreferrer"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-full transition-colors"
-                  style={{ background: "rgba(139,92,246,0.12)", color: "#a78bfa" }}>skillyou.in ↗</a>
-              </div>
-              <h3 className="font-display font-semibold text-3xl text-white mb-2 leading-tight">SkillYou</h3>
-              <p className="text-sm leading-relaxed mb-6" style={{ color: "#9980c8" }}>AI-powered career platform — personalised job recs, skill-gap analysis &amp; interview prep. Built end-to-end and live.</p>
-              {/* floating screenshot */}
-              <div className="flex-1 relative overflow-hidden rounded-2xl" style={{ background: "rgba(139,92,246,0.08)" }}>
-                <div className="absolute inset-0 flex items-end justify-center pb-0">
-                  <img src="/skillyou.png" alt="SkillYou screenshot"
-                    className="w-[90%] object-cover object-top rounded-t-2xl shadow-2xl bento-float"
-                    style={{ animationDelay: "0s", maxHeight: "80%" }} />
-                </div>
-                {/* orbit blobs */}
-                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bento-orbit"
-                  style={{ background: "#7c3aed", opacity: 0.6 }} />
-                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bento-orbit-r"
-                  style={{ background: AMBER, opacity: 0.7 }} />
-              </div>
-            </div>
-
-            {/* ── proof_of_Build — center top ── */}
-            <div className="bento-card reveal-hidden flex flex-col p-7 cursor-pointer"
-              style={{ background: "#061614", border: "1px solid rgba(20,184,166,0.18)", transitionDelay: "0.08s" }}
-              onClick={(e) => handleCardClick("/proofbuild", e)}>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(20,184,166,0.15)", color: "#2dd4bf" }}>Live Product</span>
-                <a href="https://proofbuild.in" target="_blank" rel="noreferrer"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(20,184,166,0.1)", color: "#2dd4bf" }}>proofbuild.in ↗</a>
-              </div>
-              <h3 className="font-display font-semibold text-2xl text-white mb-2 leading-tight">proof_of_Build</h3>
-              <p className="text-xs leading-relaxed" style={{ color: "#5eead4", opacity: 0.75 }}>Founders post real challenges; builders ship prototypes.</p>
-              {/* floating image */}
-              <div className="flex-1 relative mt-4 overflow-hidden rounded-xl" style={{ background: "rgba(20,184,166,0.06)" }}>
-                <img src="/proofofbuild.png" alt="proof_of_Build"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[88%] object-cover object-top rounded-t-xl shadow-xl bento-drift"
-                  style={{ animationDelay: "1s" }} />
-              </div>
-            </div>
-
-            {/* ── Heart Attack — right top ── */}
-            <div className="bento-card reveal-hidden flex flex-col p-7"
-              style={{ background: "#130810", border: "1px solid rgba(244,63,94,0.18)", transitionDelay: "0.14s" }}>
-              <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full w-fit mb-4"
-                style={{ background: "rgba(244,63,94,0.14)", color: "#fb7185" }}>ML Model</span>
-              <h3 className="font-display font-semibold text-2xl text-white mb-1 leading-tight">Heart Attack<br />Prediction</h3>
-              <p className="text-xs mb-5" style={{ color: "#f43f5e88" }}>Python · Sklearn · Random Forest</p>
-              {/* animated accuracy meter */}
-              <div className="flex-1 flex flex-col justify-center gap-4">
-                <div className="flex items-end gap-2">
-                  <span className="font-display font-semibold text-6xl leading-none text-white bento-scale">87</span>
-                  <span className="text-2xl font-bold mb-2" style={{ color: "#fb7185" }}>%</span>
-                </div>
-                <div className="text-xs uppercase tracking-widest mb-3" style={{ color: "#fb718570" }}>Accuracy</div>
-                {/* bar chart viz */}
-                <div className="flex items-end gap-1.5 h-14">
-                  {[55,72,81,87,84,90,87].map((h, i) => (
-                    <div key={i} className="flex-1 rounded-sm"
-                      style={{ height: `${h}%`, background: i === 3 ? "#fb7185" : "rgba(244,63,94,0.25)", animationDelay: `${i*0.12}s` }} />
-                  ))}
-                </div>
-                <a href="https://github.com/VigneshsparrowEsh/Heart_attack_pred" target="_blank" rel="noreferrer"
-                  className="text-xs font-semibold mt-2 w-fit" style={{ color: "#fb718599" }}>View on GitHub ↗</a>
-              </div>
-            </div>
-
-            {/* ── CryptoNice — center bottom ── */}
-            <div className="bento-card reveal-hidden flex flex-col p-7 cursor-pointer"
-              style={{ background: "#0A0818", border: "1px solid rgba(99,102,241,0.18)", transitionDelay: "0.2s" }}
-              onClick={(e) => handleCardClick("/cryptonice", e)}>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(99,102,241,0.15)", color: "#818cf8" }}>Web3 Platform</span>
-                <a href="https://cryptonice.lovable.app" target="_blank" rel="noreferrer"
-                  className="text-xs font-semibold" style={{ color: "#818cf877" }}>↗</a>
-              </div>
-              <h3 className="font-display font-semibold text-2xl text-white mb-1 leading-tight">CryptoNice</h3>
-              <p className="text-xs leading-relaxed mb-4" style={{ color: "#818cf875" }}>Connect wallets, track portfolio & simulate crypto strategies.</p>
-              <div className="flex-1 relative overflow-hidden rounded-xl" style={{ background: "rgba(99,102,241,0.06)" }}>
-                <img src="/cryptonice.png" alt="CryptoNice"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] object-cover object-top rounded-t-xl shadow-xl bento-float"
-                  style={{ animationDelay: "2s" }} />
-              </div>
-            </div>
-
-            {/* ── E-Commerce — right bottom ── */}
-            <div className="bento-card reveal-hidden flex flex-col p-7"
-              style={{ background: "#0C0E06", border: "1px solid rgba(163,230,53,0.15)", transitionDelay: "0.26s" }}>
-              <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full w-fit mb-4"
-                style={{ background: "rgba(163,230,53,0.12)", color: "#a3e635" }}>MBA Capstone 2024</span>
-              <h3 className="font-display font-semibold text-2xl text-white mb-1 leading-tight">Customer<br />Retention</h3>
-              <p className="text-xs mb-5" style={{ color: "#a3e63560" }}>RFM Analysis · Power BI · Python</p>
-              {/* animated RFM segments */}
-              <div className="flex-1 flex flex-col justify-center gap-3">
-                {[
-                  { label: "Champions",     pct: 28, color: "#a3e635" },
-                  { label: "Loyal Customers", pct: 42, color: "#84cc16" },
-                  { label: "At Risk",       pct: 18, color: "#65a30d" },
-                  { label: "Lost",          pct: 12, color: "#3f6212" },
-                ].map((seg, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <span className="text-xs w-28 shrink-0" style={{ color: "#a3e63580" }}>{seg.label}</span>
-                    <div className="flex-1 h-2 rounded-full" style={{ background: "rgba(163,230,53,0.1)" }}>
-                      <div className="h-2 rounded-full bento-scale"
-                        style={{ width: `${seg.pct}%`, background: seg.color, animationDelay: `${i*0.3}s` }} />
-                    </div>
-                    <span className="text-xs w-8 text-right" style={{ color: seg.color }}>{seg.pct}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ── Case Studies ── */}
-      <section id="portfolio" className="py-24" style={{ background: SURFACE, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}>
-        <div className="container px-6 md:px-12 mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16 reveal-hidden">
-            <div>
-              <p className="text-xs uppercase tracking-widest font-medium mb-4" style={{ color: AMBER }}>— Portfolio</p>
-              <h2 className="font-display font-medium text-4xl md:text-5xl text-white gsap-heading">Case Studies</h2>
-            </div>
-            <p className="text-sm max-w-sm text-right" style={{ color: MUTED }}>A selection of my best work in AI, analytics, and strategy.</p>
-          </div>
-
-          <div className="gsap-cases-grid">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-px mb-px" style={{ background: BORDER }}>
-              <div className="p-10 md:p-14 case-card gsap-case-card flex flex-col justify-between min-h-[380px] cursor-pointer"
-                style={{ background: "#0D0D0D" }}
-                onClick={(e) => handleCardClick("/skillyou", e)}>
-                <div className="inline-block text-xs font-bold tracking-widest mb-10 px-3 py-1.5 border w-fit" style={{ borderColor: `${AMBER}30`, color: AMBER }}>
-                  🚀 AI Product
-                </div>
-                <div>
-                  <h3 className="font-display font-medium text-3xl md:text-4xl text-white leading-tight mb-5">SkillYou — AI-Powered Career Platform for the Disrupted Job Market</h3>
-                  <p className="text-base leading-relaxed" style={{ color: "#666" }}>End-to-end AI job platform combining job discovery, resume intelligence, and career pivot guidance. 5-layer intelligent job agent powered by Claude API, Supabase & PostgreSQL.</p>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-px" style={{ background: BORDER }}>
-                <div className="p-8 case-card gsap-case-card flex-1" style={{ background: "#0D0D0D" }}>
-                  <div className="text-xs font-bold tracking-widest mb-5 px-3 py-1.5 border inline-block" style={{ borderColor: `${AMBER}30`, color: AMBER }}>📈 Data Analysis</div>
-                  <h3 className="font-display font-medium text-xl text-white mb-3">E-Commerce Retention & Inventory Scorecard</h3>
-                  <p className="text-sm" style={{ color: "#666" }}>Python + SQL RFM segmentation delivering churn reduction and stock optimization.</p>
-                </div>
-                <div className="p-8 case-card gsap-case-card flex-1" style={{ background: "#0D0D0D" }}>
-                  <div className="text-xs font-bold tracking-widest mb-5 px-3 py-1.5 border inline-block" style={{ borderColor: `${AMBER}30`, color: AMBER }}>🏥 Machine Learning</div>
-                  <h3 className="font-display font-medium text-xl text-white mb-3">Heart Attack Prediction — 87% Accuracy</h3>
-                  <p className="text-sm" style={{ color: "#666" }}>Binary classification using Random Forest in Python (Sklearn).</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: BORDER }}>
-              <div className="p-8 case-card gsap-case-card" style={{ background: "#0D0D0D" }}>
-                <div className="text-xs font-bold tracking-widest mb-5 px-3 py-1.5 border inline-block" style={{ borderColor: `${AMBER}30`, color: AMBER }}>📦 BI Dashboard</div>
-                <h3 className="font-display font-medium text-xl text-white mb-3">Myntra Supply Chain KPI Dashboard</h3>
-                <p className="text-sm" style={{ color: "#666" }}>Real-time Power BI tracking shipment KPIs and asset utilization for Flipkart.</p>
-              </div>
-              <div className="p-8 case-card gsap-case-card" style={{ background: "#0D0D0D" }}>
-                <div className="text-xs font-bold tracking-widest mb-5 px-3 py-1.5 border inline-block" style={{ borderColor: `${AMBER}30`, color: AMBER }}>🎯 Strategy</div>
-                <h3 className="font-display font-medium text-xl text-white mb-3">BSC Client Dashboards — 5+ Accounts</h3>
-                <p className="text-sm" style={{ color: "#666" }}>Balanced Scorecard dashboards enabling real-time ROI and conversion tracking.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProjectWork />
 
       {/* ── AI Era Strip ── */}
       <section className="py-24">

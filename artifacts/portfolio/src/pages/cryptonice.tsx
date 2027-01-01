@@ -30,9 +30,9 @@ export default function CryptoNicePage() {
   }, []);
 
   const techStack = [
-    { category: "Frontend", items: ["Vite", "React", "Tailwind CSS", "Recharts", "Framer Motion"] },
-    { category: "Web3 Integration", items: ["Ethers.js", "Wagmi", "Web3Modal", "WalletConnect"] },
-    { category: "APIs & Data", items: ["CoinGecko API", "DeFiLlama API", "Cross-chain analytics"] }
+    { category: "Product", items: ["Live markets", "AI analysis", "Watchlist", "Paper trading"] },
+    { category: "Market data", items: ["CoinGecko"] },
+    { category: "Access", items: ["Read-only portfolio", "Credit-based AI tools"] }
   ];
 
   return (
@@ -77,9 +77,9 @@ export default function CryptoNicePage() {
               className="flex items-center gap-3">
               <span className="text-xs uppercase tracking-widest font-bold px-3.5 py-1.5 rounded-full"
                 style={{ background: "rgba(99,102,241,0.15)", color: "#818cf8" }}>
-                Web3 Platform
+                AI Market Intelligence
               </span>
-              <span className="text-xs text-zinc-500 uppercase tracking-widest">Active Showcase</span>
+              <span className="text-xs text-zinc-500 uppercase tracking-widest">Live product</span>
             </motion.div>
 
             <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
@@ -89,7 +89,7 @@ export default function CryptoNicePage() {
 
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg md:text-xl font-light leading-relaxed text-zinc-400">
-              A premium, interactive Web3 dashboard connecting decentralized wallets, mapping cross-chain yield statistics, and simulating impermanent loss risk factors.
+              An AI crypto advisor and analyzer. It brings live market data, technical analysis, and strategy notes into one workspace, with read-only access and paper trading.
             </motion.p>
 
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
@@ -111,9 +111,9 @@ export default function CryptoNicePage() {
         <div className="container px-6 md:px-12 mx-auto max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { value: "<800ms", label: "Page Load Time", desc: "Highly optimized bundle sizes and client caching" },
-              { value: "3+", label: "Chains Integrated", desc: "Aggregated wallet balances across Ethereum, Polygon, & Arbitrum" },
-              { value: "99%", label: "Simulation Accuracy", desc: "Projected yields versus actual historic performance modeling" }
+              { value: "Live", label: "Market data", desc: "Top assets and prices from CoinGecko" },
+              { value: "AI", label: "Signal notes", desc: "Buy, sell, or hold reasoning with entry, exit, and risk context" },
+              { value: "Paper", label: "Trading only", desc: "Read-only access. The product does not place live orders" }
             ].map((metric, i) => (
               <div key={i} className="flex flex-col gap-2 border-l pl-6" style={{ borderColor: BORDER }}>
                 <span className="font-display text-4xl font-semibold text-white">{metric.value}</span>
@@ -135,24 +135,24 @@ export default function CryptoNicePage() {
               <div className="flex flex-col gap-5">
                 <h2 className="font-display text-3xl font-medium text-white">The Business Challenge</h2>
                 <p className="text-zinc-400 leading-relaxed">
-                  Decentralized finance (DeFi) users regularly interact with dozens of protocols across several blockchain layers. This fragmentation makes calculating real-time portfolio value, net yield, and impermanent loss exposure for liquidity providers extremely time-consuming and manual.
+                  Crypto research is split across price pages, chart tools, and notes. A person can see a move and still not know why a setup looks strong, where the risk sits, or how a paper trade would have played out.
                 </p>
                 <p className="text-zinc-400 leading-relaxed">
-                  The requirement was to design a clean, responsive, and secure Web3 hub that automatically fetches wallet assets, summarizes protocol stakes, and simulates yield strategies to support smarter asset allocation.
+                  CryptoNice puts market data, multi-indicator analysis, and an AI explanation in one place. The person can review a signal, check the reasoning, and practise on paper without handing over trading control.
                 </p>
               </div>
 
               <div className="flex flex-col gap-5">
                 <h2 className="font-display text-3xl font-medium text-white">Key Platform Features</h2>
                 <p className="text-zinc-400 leading-relaxed">
-                  CryptoNice achieves this by integrating client-side provider libraries directly with multi-chain block explorers and analytical indexers:
+                  The live product is built around research and practice, not custody or live execution:
                 </p>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                   {[
-                    { title: "Multi-Wallet Connect", desc: "Supports metamask, Coinbase Wallet, and WalletConnect standard connectors." },
-                    { title: "Portfolio Aggregation", desc: "Aggregates balances, tokens, and yield farm contracts across major Layer 2 networks." },
-                    { title: "Risk Simulation Module", desc: "Simulates potential impermanent loss patterns using historical asset volatility models." },
-                    { title: "Interactive Yield Curves", desc: "Calculates projected ROI over custom horizons using Recharts visualizations." }
+                    { title: "Live markets", desc: "Top assets by market cap, with prices from CoinGecko." },
+                    { title: "AI trading signals", desc: "Buy, sell, or hold notes grounded in current prices and recent momentum, including entry, exit, and risk context." },
+                    { title: "Read-only portfolio view", desc: "Portfolio and strategy intelligence without write access to funds." },
+                    { title: "Paper trading", desc: "Strategy practice stays simulated. The product does not place live orders." }
                   ].map((feat, i) => (
                     <li key={i} className="p-5 border flex flex-col gap-2" style={{ borderColor: BORDER, background: SURFACE }}>
                       <div className="flex items-center gap-2 text-white font-medium">
@@ -181,7 +181,7 @@ export default function CryptoNicePage() {
                   </div>
                   <div className="flex justify-between border-b pb-2" style={{ borderColor: BORDER }}>
                     <span className="text-zinc-500">Category</span>
-                    <span className="text-white font-medium">Decentralized Finance (DeFi)</span>
+                    <span className="text-white font-medium">AI market research</span>
                   </div>
                 </div>
               </div>

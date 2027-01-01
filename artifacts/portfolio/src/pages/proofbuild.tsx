@@ -77,7 +77,7 @@ export default function ProofBuildPage() {
               className="flex items-center gap-3">
               <span className="text-xs uppercase tracking-widest font-bold px-3.5 py-1.5 rounded-full"
                 style={{ background: "rgba(20,184,166,0.15)", color: "#2dd4bf" }}>
-                Collaborative Build Platform
+                Evidence-based hiring
               </span>
               <span className="text-xs text-zinc-500 uppercase tracking-widest">Active Product</span>
             </motion.div>
@@ -89,7 +89,7 @@ export default function ProofBuildPage() {
 
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg md:text-xl font-light leading-relaxed text-zinc-400">
-              A community platform designed for builders to ship prototype solutions for challenges posted by startup founders within fast-paced build sprints.
+              Founders post a real challenge in Crypto/Web3, AI, or Robotics. Builders submit prototypes, repositories, demos, and walkthroughs. The founder shortlists from the work, not from a résumé alone.
             </motion.p>
 
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
@@ -111,9 +111,9 @@ export default function ProofBuildPage() {
         <div className="container px-6 md:px-12 mx-auto max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { value: "48-72h", label: "Sprint Duration", desc: "Strict build cycle optimized for prototype delivery" },
-              { value: "5+", label: "Active Sprints", desc: "Collaborative design/build sprints launched in beta" },
-              { value: "100%", label: "Realtime Sync", desc: "Live challenge feedback loops using Supabase channels" }
+              { value: "Free", label: "To post", desc: "Challenges, submissions, review, and interviews have no upfront posting fee" },
+              { value: "15%", label: "Milestone fee", desc: "Platform commission on each milestone release, billed to the startup" },
+              { value: "8.33%", label: "Placement fee", desc: "One-time fee when a builder accepts a full-time offer" }
             ].map((metric, i) => (
               <div key={i} className="flex flex-col gap-2 border-l pl-6" style={{ borderColor: BORDER }}>
                 <span className="font-display text-4xl font-semibold text-white">{metric.value}</span>
@@ -138,21 +138,21 @@ export default function ProofBuildPage() {
                   Early-stage startup founders often waste critical weeks trying to vet technical partners or build complex initial prototypes to test validation assumptions. Conversely, talented builders frequently lack real-world, high-impact problems to tackle for their portfolios.
                 </p>
                 <p className="text-zinc-400 leading-relaxed">
-                  The mission of proof_of_Build is to bridge this gap. The platform needed to support structured hackathon-style challenge listings, builder profile verification, prototype uploads, and feedback dashboards.
+                  proof_of_Build makes the submitted work the center of the hiring conversation. A founder defines the brief, reviews what builders actually shipped, and decides with that evidence in view.
                 </p>
               </div>
 
               <div className="flex flex-col gap-5">
                 <h2 className="font-display text-3xl font-medium text-white">Key Platform Features</h2>
                 <p className="text-zinc-400 leading-relaxed">
-                  proof_of_Build is designed around collaborative, fast-paced shipping, utilizing realtime datastores to synchronize comments and team formations:
+                  The live flow moves from a clear brief to a hiring decision:
                 </p>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                   {[
-                    { title: "Founder Challenge Board", desc: "Provides structures for founders to list exact product hurdles, metrics, and API endpoints." },
-                    { title: "Realtime Collaboration Workspace", desc: "Enables builders to form micro-teams and coordinate submissions synchronously." },
-                    { title: "GitHub & Repo Integrations", desc: "Links directly to builder repositories to extract build history, checkouts, and deployments." },
-                    { title: "Supabase Realtime Notifications", desc: "Synchronizes comments, reviews, and submission updates instantly for all participants." }
+                    { title: "Define the challenge", desc: "Describe the problem, deliverables, timeline, and what a strong solution should show." },
+                    { title: "Review submitted work", desc: "Builders share prototypes, repositories, demos, and walkthroughs for that challenge." },
+                    { title: "Compare the evidence", desc: "Assess submissions against the brief, shortlist candidates, and interview where useful." },
+                    { title: "Agree the next step", desc: "Choose a builder and set scope, milestones, and contract terms for the work ahead." }
                   ].map((feat, i) => (
                     <li key={i} className="p-5 border flex flex-col gap-2" style={{ borderColor: BORDER, background: SURFACE }}>
                       <div className="flex items-center gap-2 text-white font-medium">
@@ -181,7 +181,7 @@ export default function ProofBuildPage() {
                   </div>
                   <div className="flex justify-between border-b pb-2" style={{ borderColor: BORDER }}>
                     <span className="text-zinc-500">Category</span>
-                    <span className="text-white font-medium">Startup Builder Community</span>
+                    <span className="text-white font-medium">Evidence-based hiring</span>
                   </div>
                 </div>
               </div>
